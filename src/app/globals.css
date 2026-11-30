@@ -259,8 +259,10 @@ body {
 /* Catalogue: the garments */
 .shelf { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 1px; }
 .shelf > li { display: flex; min-width: 0; }
+/* align-items is spelled out because a <button> defaults to flex-start in
+   older Chrome and Android WebView, which left the picture with no width. */
 .garment {
-  display: flex; flex-direction: column; width: 100%; padding: 0; text-align: left;
+  display: flex; flex-direction: column; align-items: stretch; width: 100%; padding: 0; text-align: left;
   font-family: var(--sans); color: var(--ink);
   background: var(--white);
   border: 1px solid var(--line); border-radius: var(--r); overflow: hidden;
@@ -271,7 +273,7 @@ button.garment:hover:not(:disabled) { border-color: var(--ink); }
 button.garment:disabled { cursor: default; }
 .garment--chosen { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
 .garment__photo {
-  position: relative; display: block; overflow: hidden;
+  position: relative; display: block; overflow: hidden; flex: none; width: 100%;
   aspect-ratio: 3 / 4;
   background: var(--ivory-2);
 }

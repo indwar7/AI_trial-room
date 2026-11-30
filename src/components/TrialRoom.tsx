@@ -5,7 +5,7 @@ import { DEFAULT_FABRIC_SCALE, type Design } from "@/lib/catalogue";
 import { garmentPhoto, type Fabric } from "@/lib/fabric";
 import { findType } from "@/lib/garments";
 import type { Photo } from "@/lib/image";
-import { inPhoneApp, sharePicture } from "@/lib/native";
+import { inPhoneApp, onBackButton, sharePicture } from "@/lib/native";
 import { runTryOn, type Stage } from "@/lib/tryon";
 import DesignPreview from "./DesignPreview";
 import FabricPane from "./FabricPane";
@@ -80,6 +80,30 @@ export default function TrialRoom() {
       inFlight.current?.abort();
       if (pictureUrl.current) URL.revokeObjectURL(pictureUrl.current);
     },
+    [],
+  );
+
+  // In the phone app, Back closes the camera, then walks back through the steps.
+  const backState = useRef({ step, busy });
+  useEffect(() => {
+    backState.current = { step, busy };
+  }, [step, busy]);
+  useEffect(
+    () =>
+      onBackButton(() => {
+        const sheet = document.querySelector<HTMLDialogElement>("dialog[open]");
+        if (sheet) {
+          sheet.close();
+          return true;
+        }
+        const now = backState.current;
+        if (now.busy) return true;
+        const at = STEPS.findIndex((s) => s.id === now.step);
+        if (at <= 0) return false;
+        setStep(STEPS[at - 1].id);
+        window.scrollTo({ top: 0 });
+        return true;
+      }),
     [],
   );
 

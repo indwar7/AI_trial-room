@@ -7,10 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "build:app": "APP_BUILD=1 NEXT_PUBLIC_API_BASE=https://ai-trial-room-three.vercel.app next build && cap sync"
+    "build:app": "APP_BUILD=1 NEXT_PUBLIC_API_BASE=https://ai-trial-room-three.vercel.app next build && rm -f out/admin.html out/admin.txt && cap sync"
   },
   "dependencies": {
     "@capacitor/android": "^7.6.10",
+    "@capacitor/app": "^7.1.2",
     "@capacitor/core": "^7.6.10",
     "@capacitor/filesystem": "^7.1.9",
     "@capacitor/ios": "^7.6.10",

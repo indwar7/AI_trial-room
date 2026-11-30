@@ -37,3 +37,25 @@ export async function sharePicture(pictureUrl: string, filename: string): Promis
     if (!/cancel/i.test(err instanceof Error ? err.message : String(err))) throw err;
   }
 }
+
+/**
+ * Android's back button. `onBack` returns true when it has dealt with the
+ * press; otherwise the app steps aside to the home screen, the way a
+ * finished app does. Returns a function that stops listening.
+ */
+export function onBackButton(onBack: () => boolean): () => void {
+  if (!Capacitor.isNativePlatform()) return () => undefined;
+  let stop: (() => void) | undefined;
+  let stopped = false;
+  void import("@capacitor/app").then(async ({ App }) => {
+    const handle = await App.addListener("backButton", () => {
+      if (!onBack()) void App.minimizeApp();
+    });
+    if (stopped) void handle.remove();
+    else stop = () => void handle.remove();
+  });
+  return () => {
+    stopped = true;
+    stop?.();
+  };
+}
