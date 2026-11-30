@@ -4,7 +4,7 @@ import "./globals.css";
 
 // Both families are kept in the project (SIL Open Font Licence), so a build
 // needs no network and the phone apps carry their own fonts.
-const serif = localFont({
+const cormorant = localFont({
   src: [
     { path: "./fonts/cormorant-garamond-latin-400-normal.woff2", weight: "400", style: "normal" },
     { path: "./fonts/cormorant-garamond-latin-500-normal.woff2", weight: "500", style: "normal" },
@@ -15,7 +15,7 @@ const serif = localFont({
   fallback: ["Georgia", "serif"],
 });
 
-const sans = localFont({
+const jost = localFont({
   src: [{ path: "./fonts/jost-latin-wght-normal.woff2", weight: "100 900", style: "normal" }],
   variable: "--font-sans",
   display: "swap",
@@ -45,7 +45,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${jost.variable}`}>
       <body>{children}</body>
     </html>
   );

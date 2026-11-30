@@ -46,6 +46,7 @@ When the allowance runs out the site says so and, where the server gives one, sh
 The Android and iPhone apps are the same pages, packed with Capacitor. `npm run build:app` exports the pages as plain files (the API stays on the website, which the apps call) and copies them into `android/`.
 
 - Android: `cd android && ./gradlew assembleRelease` with Java 21. The release key is not in the repository: `android/keystore.properties` (not committed) points to it.
+- iPhone: open `ios/App/App.xcworkspace` in Xcode, choose the team under Signing, and archive. Minimum iOS is 15.
 - In the apps, the result has Save or share in place of Download, and Android's Back button closes the camera, then steps back, then leaves the app.
 
 ## Run it locally
