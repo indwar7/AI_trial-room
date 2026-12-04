@@ -4,6 +4,24 @@ Choose a garment design, photograph the fabric, photograph the customer, and get
 
 It is free to run: no AI API key and no billing. The browser sends the two photos straight to public AI demo servers on Hugging Face and shows the picture that comes back. The site keeps store logins and nothing else: no photos and no pictures.
 
+## Progress
+
+As of 4 December 2026.
+
+| Part | Where it stands |
+| --- | --- |
+| Website | Live at https://ai-trial-room-three.vercel.app. Sign-in, the admin page, the design catalogue, the fabric step and the try-on all work. Checked on a laptop (Chromium) and at phone size (WebKit). |
+| Android app | Version 1.0.0 is built and signed as a release APK. Tested on an Android 15 emulator: sign-in, designs, own fabric photo, the camera, one real try-on, the share sheet and the Back button. Not yet run on a real phone, and not on the Play Store. |
+| iPhone and iPad app | The project builds and the release version compiles. Tested in the simulator on an iPhone and an iPad (iOS 18.6): sign-in, designs, own fabric photo, the camera, one real try-on and the share sheet. Not signed yet, so it has not run on a real iPhone and is not on TestFlight. |
+
+Still to do:
+
+- Sign the iPhone app with an Apple developer account and upload it to TestFlight.
+- Run both apps on real phones.
+- Confirm a real try-on of trousers made from a fabric photo. The code path is there, but the free allowance had run out on the day it was to be checked.
+- Store listings on the Play Store and the App Store, if the apps are to be public.
+- Live video try-on, which was asked for as a later step and is not started.
+
 ## Logins
 
 The trial room is behind a sign-in. There is no registration: a store asks for a login from the sign-in screen (name, store, phone), and we create it.
@@ -43,10 +61,10 @@ When the allowance runs out the site says so and, where the server gives one, sh
 
 ## The phone apps
 
-The Android and iPhone apps are the same pages, packed with Capacitor. `npm run build:app` exports the pages as plain files (the API stays on the website, which the apps call) and copies them into `android/`.
+The Android and iPhone apps are the same pages, packed with Capacitor. `npm run build:app` exports the pages as plain files (the API stays on the website, which the apps call) and copies them into `android/` and `ios/`.
 
 - Android: `cd android && ./gradlew assembleRelease` with Java 21. The release key is not in the repository: `android/keystore.properties` (not committed) points to it.
-- iPhone: open `ios/App/App.xcworkspace` in Xcode, choose the team under Signing, and archive. Minimum iOS is 15.
+- iPhone: open `ios/App/App.xcworkspace` in Xcode, choose the team under Signing, and archive. Minimum iOS is 15. The app stays in light appearance, and stays upright on an iPhone; on an iPad it turns.
 - In the apps, the result has Save or share in place of Download, and Android's Back button closes the camera, then steps back, then leaves the app.
 
 ## Run it locally
